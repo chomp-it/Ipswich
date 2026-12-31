@@ -45,6 +45,33 @@ sub gitGimme {
     system("git reset --hard $lastCommit");
 }
 
+sub gitWelcome {
+    my $file = shift;
+    unless ( -e $file ) {
+        say "$file doesn't exist.";
+    }
+    `git add $file`; 
+    `git commit -m "added $file"`;
+}
+
+sub printUsage {
+    my $using_git = shift;
+
+    say "That command doesn't exist.";
+
+    if ( $using_git ) {
+        say "To add all files and commit them, use the 'stash' command.
+          To go back to your last commit (with git reset --hard), use the 'gimme' command.
+          To add and commit a single file, use the 'welcome' command: 'welcome README.md'";
+    } else {
+        say "  To stash your code, use the 'stash' command.
+
+      To retrieve your stashed code, use the 'gimme' command.";
+    }
+
+    say "You can find a more in-depth guide here: https://github.com/chomp-it/Ipswich/blob/main/README.md";
+}
+
 my $request = @arguments ? lc($arguments[0]) : '';
 
 my $use_git = $ENV{'IPSWICH_USE_GIT'};
@@ -53,9 +80,12 @@ if ( $request eq "stash" ) {
     $use_git ? gitStash() : stash();
 } elsif ( $request eq "gimme" ) {
     $use_git ? gitGimme() : gimme();
+} elsif ( $request eq "welcome" ) {
+    unless ($use_git) {
+        say "The welcome command is only available when using Ipswich as a Git wrapper.";
+        exit 1;
+    }
+    gitWelcome($arguments[1]);
 } else {
-    say "  That command doesn't exist.
-      To stash your code, use the 'stash' command.
-
-      To retrieve your stashed code, use the 'gimme' command.";
+    printUsage($use_git);
 }

@@ -28,6 +28,16 @@ In this mode the core Ipswich commands turn into Git commands:
 
 `gimme` runs `git reset --hard` on your last commit.
 
+`welcome x` runs `git add x` and `git commit -m "added x"`. 
+
+For example:
+
+`ipswich welcome CONTRIBUTING.md`
+
+... runs:
+
+`git add CONTRIBUTING.md` and `git commit -m "added CONTRIBUTING.md"`
+
 # Install Ipswich
 
 First, make sure you have Perl installed.
