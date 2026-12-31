@@ -6,6 +6,16 @@
 # To fetch your stashed code:
 # ipswich gimme
 
+# Ipswich also comes in another flavor — a Git wrapper.
+# To enable this, run this in your shell: `export IPSWICH_USE_GIT=1`
+# Now, `stash` runs `git add .` and commits them with a generic commit message;
+# `gimme` runs `git reset --hard` on your last commit;
+# and you get a new command! `welcome x` runs `git add x` and `git commit -m "added x"`. 
+
+# Ipswich is licensed under the AGPL-3.0; do whatever the fuck you want, kille.
+
+# Written by Reece Turner
+
 use strict; use warnings;
 use feature 'say';
 use Path::Tiny;
@@ -81,7 +91,7 @@ if ( $request eq "stash" ) {
 } elsif ( $request eq "gimme" ) {
     $use_git ? gitGimme() : gimme();
 } elsif ( $request eq "welcome" ) {
-    unless ($use_git) {
+    unless ( $use_git ) {
         say "The welcome command is only available when using Ipswich as a Git wrapper.";
         exit 1;
     }
